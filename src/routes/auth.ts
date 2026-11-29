@@ -12,6 +12,9 @@ import { RefreshToken } from "../entity/refreshToken.entity.ts";
 import { CredentialService } from "../services/credentials.service.ts";
 import authenticate from "../middlewares/authenticate.ts";
 import type { AuthRequest } from "../types/user.types.ts";
+import validateRefreshToken from "../middlewares/validateRefreshToken.ts";
+import type { RefreshAuthRequest } from "../types/user.types.ts";
+import authenticateRefreshToken from "../middlewares/authenticateRefreshToken.ts";
 
 const router = express.Router();
 const userRespository = AppDataSource.getRepository(User);
@@ -42,6 +45,21 @@ router.post(
 
 router.get("/self", authenticate, (req: Request, res: Response) =>
     authController.self(req as AuthRequest, res)
+);
+
+router.post(
+    "/refresh",
+    validateRefreshToken,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.refresh(req as RefreshAuthRequest, res, next)
+);
+
+router.post(
+    "/logout",
+    authenticate,
+    authenticateRefreshToken,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.logout(req as RefreshAuthRequest, res, next)
 );
 
 export default router;

@@ -1,5 +1,5 @@
 import type { Response, NextFunction } from "express";
-import type { AuthRequest } from "../types/user.types.ts";
+import type { AuthRequest, RefreshAuthRequest } from "../types/user.types.ts";
 import type {
     LoginUserRequest,
     RegisterUserRequest,
@@ -9,6 +9,7 @@ import type { Logger } from "winston";
 import { validationResult } from "express-validator";
 import type { TokenService } from "../services/token.services.ts";
 import type { CredentialService } from "../services/credentials.service.ts";
+import createHttpError from "http-errors";
 
 export class AuthController {
     private userService: UserServices;
@@ -66,7 +67,7 @@ export class AuthController {
 
             const refreshToken = this.tokenService.generateRefreshToken(
                 payload,
-                newRefreshToken
+                newRefreshToken.id
             );
 
             res.cookie("accessToken", accessToken, {
@@ -121,7 +122,7 @@ export class AuthController {
             const accessToken = this.tokenService.generateAccessToken(payload);
             const refreshToken = this.tokenService.generateRefreshToken(
                 payload,
-                newRefreshToken
+                newRefreshToken.id
             );
 
             res.cookie("accessToken", accessToken, {
@@ -148,5 +149,75 @@ export class AuthController {
     async self(req: AuthRequest, res: Response) {
         const user = await this.userService.findById(Number(req.auth.sub));
         return res.json({ ...user });
+    }
+
+    async refresh(req: RefreshAuthRequest, res: Response, next: NextFunction) {
+        try {
+            const payload = {
+                sub: req.auth.sub,
+                role: req.auth.role,
+            };
+
+            const accessToken = this.tokenService.generateAccessToken(payload);
+
+            const user = await this.userService.findById(Number(req.auth.sub));
+            if (!user) {
+                const err = createHttpError(400, "User not found!");
+                next(err);
+                return;
+            }
+
+            const newRefreshToken =
+                await this.tokenService.persistRefreshToken(user);
+
+            await this.tokenService.deletePersistedRefreshToken(
+                Number(req.auth.jti)
+            );
+
+            const refreshToken = this.tokenService.generateRefreshToken(
+                payload,
+                newRefreshToken.id
+            );
+
+            res.cookie("accessToken", accessToken, {
+                domain: "localhost",
+                httpOnly: true,
+                sameSite: "strict",
+                maxAge: 60 * 60 * 1000, // 1 hour
+            });
+            res.cookie("refreshToken", refreshToken, {
+                domain: "localhost",
+                httpOnly: true,
+                sameSite: "strict",
+                maxAge: 365 * 24 * 60 * 60 * 1000, // 1 Year
+            });
+
+            return res.status(200).json({ id: req.auth.sub });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
+
+    async logout(req: RefreshAuthRequest, res: Response, next: NextFunction) {
+        try {
+            await this.tokenService.deletePersistedRefreshToken(
+                Number(req.auth.jti)
+            );
+            this.logger.info("User has been logged out successfully ", {
+                id: req.auth.sub,
+            });
+            this.logger.info(
+                "Refresh token has been removed from the database",
+                { token_id: req.auth.jti }
+            );
+
+            res.clearCookie("accessToken");
+            res.clearCookie("refreshToken");
+            return res.json({ token_id: Number(req.auth.jti) });
+        } catch (err) {
+            next(err);
+            return;
+        }
     }
 }

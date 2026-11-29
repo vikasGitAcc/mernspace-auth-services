@@ -2,6 +2,7 @@ import { expressjwt } from "express-jwt";
 import jwksClient from "jwks-rsa";
 import { Config } from "../config/config";
 import type { Request } from "express";
+import type { authCookie } from "../types/user.types";
 
 export default expressjwt({
     secret: jwksClient.expressJwtSecret({
@@ -18,10 +19,6 @@ export default expressjwt({
                 return token;
             }
         }
-
-        type authCookie = {
-            accessToken: string;
-        };
 
         const { accessToken: token } = req.cookies as authCookie;
         return token;

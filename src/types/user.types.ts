@@ -26,3 +26,18 @@ export interface AuthRequest extends Request {
         role: string;
     };
 }
+
+export type authCookie = {
+    accessToken: string;
+    refreshToken: string;
+};
+
+export type tokenPayload = {
+    sub: string;
+    role: string;
+    jti: string;
+};
+
+export interface RefreshAuthRequest extends Request {
+    auth: { sub: string; role: string; iat: number; exp: number; jti: string };
+}

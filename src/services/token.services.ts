@@ -27,12 +27,12 @@ export class TokenService {
         return accessToken;
     }
 
-    generateRefreshToken(payload: JwtPayload, newRefreshToken: RefreshToken) {
+    generateRefreshToken(payload: JwtPayload, tokenId: number) {
         const refreshToken = jwt.sign(payload, Config.REFRESH_TOKEN_SECRET!, {
             algorithm: "HS256",
             expiresIn: "1y",
             issuer: "auth_service",
-            jwtid: String(newRefreshToken.id),
+            jwtid: String(tokenId),
         });
 
         return refreshToken;
@@ -46,5 +46,9 @@ export class TokenService {
         });
 
         return newRefreshToken;
+    }
+
+    async deletePersistedRefreshToken(tokenId: number) {
+        return await this.refreshTokenRepo.delete({ id: tokenId });
     }
 }
