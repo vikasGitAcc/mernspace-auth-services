@@ -11,7 +11,9 @@
         "lint:fix": "eslint . --fix",
         "prepare": "husky",
         "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --verbose --runInBand",
-        "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watchAll --verbose --runInBand"
+        "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watchAll --verbose --runInBand",
+        "migrations:generate": "typeorm-ts-node-esm migration:generate -d src/config/data_source.ts",
+        "migrations:run": "typeorm-ts-node-esm migration:run -d src/config/data_source.ts"
     },
     "devDependencies": {
         "@babel/preset-env": "^7.29.14",

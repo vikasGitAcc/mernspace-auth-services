@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 const __dirname = fileURLToPath(import.meta.url);
 const __root_dir = path.resolve(__dirname, "../../../");
 config({
-    path: path.join(__root_dir, `.env.${process.env.NODE_ENV}`),
+    path: path.join(__root_dir, `.env.${process.env.NODE_ENV || "dev"}`),
     quiet: true,
 });
 
