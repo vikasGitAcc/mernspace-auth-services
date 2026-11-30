@@ -1,7 +1,5 @@
 import { DataSource } from "typeorm";
-import { User } from "../entity/user.entity.ts";
 import { Config } from "./config.ts";
-import { RefreshToken } from "../entity/refreshToken.entity.ts";
 
 export const AppDataSource = new DataSource({
     type: "postgres",
@@ -13,6 +11,6 @@ export const AppDataSource = new DataSource({
     //Don't use it in the production, Keep it always false
     synchronize: false,
     logging: false,
-    entities: [User, RefreshToken],
+    entities: ["src/entity/*.ts"],
     migrations: ["src/migrations/*{.js,.ts}"],
 });
