@@ -1,4 +1,3 @@
-import { AppDataSource } from "../../src/config/data_source";
 import type { DataSource } from "typeorm";
 import request from "supertest";
 import { app } from "../../src/app";
@@ -8,6 +7,7 @@ import { Config } from "../../src/config/config";
 import { RefreshToken } from "../../src/entity/refreshToken.entity";
 import { User } from "../../src/entity/user.entity";
 import { Roles } from "../../src/constants";
+import { AppDataSource } from "../../src/config/data_source";
 
 describe("POST /auth/logout", () => {
     let connection: DataSource;
@@ -117,7 +117,7 @@ describe("POST /auth/logout", () => {
                     `refreshToken=${refreshToken}`,
                 ]);
 
-            expect((res.body as { id: number }).id).toBe(
+            expect((res.body as { token_id: number }).token_id).toBe(
                 persistedRefreshToken.id
             );
         });

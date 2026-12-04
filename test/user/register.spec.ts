@@ -10,11 +10,11 @@ import {
 } from "@jest/globals";
 import { app } from "../../src/app.ts";
 import type { DataSource } from "typeorm";
-import { AppDataSource } from "../../src/config/data_source.ts";
 import { User } from "../../src/entity/user.entity.ts";
 import { Roles } from "../../src/constants/index.ts";
 import { isJWT } from "../utils/truncate.tuils.ts";
 import { RefreshToken } from "../../src/entity/refreshToken.entity.ts";
+import { AppDataSource } from "../../src/config/data_source.ts";
 
 describe("/auth/register", () => {
     let connection: DataSource;

@@ -1,11 +1,11 @@
 import type { DataSource } from "typeorm";
-import { AppDataSource } from "../../src/config/data_source.ts";
 import request from "supertest";
 import { app } from "../../src/app.ts";
 import { User } from "../../src/entity/user.entity.ts";
 import { Roles } from "../../src/constants/index.ts";
 import { createJWKSMock } from "mock-jwks";
 import type { JWKSMock } from "mock-jwks";
+import { AppDataSource } from "../../src/config/data_source.ts";
 
 describe("GET /auth/self", () => {
     let connection: DataSource;

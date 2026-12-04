@@ -7,13 +7,16 @@ import express, {
 import type { HttpError } from "http-errors";
 import authRouter from "./routes/auth.ts";
 import cookieParser from "cookie-parser";
+import tenantRouter from "./routes/tenant.ts";
 
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.static("public", { dotfiles: "allow" }));
+
 app.use("/auth", authRouter);
+app.use("/tenant", tenantRouter);
 
 app.get("/", (req, res) => {
     res.send("Welcome");

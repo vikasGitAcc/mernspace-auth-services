@@ -1,8 +1,8 @@
 import type { DataSource } from "typeorm";
-import { AppDataSource } from "../../src/config/data_source.ts";
 import request from "supertest";
 import { app } from "../../src/app.ts";
 import { isJWT } from "../utils/truncate.tuils.ts";
+import { AppDataSource } from "../../src/config/data_source.ts";
 
 describe("POST /auth/login", () => {
     let connection: DataSource;

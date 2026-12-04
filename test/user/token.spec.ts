@@ -1,6 +1,5 @@
 import request from "supertest";
 import { app } from "../../src/app";
-import { AppDataSource } from "../../src/config/data_source";
 import type { DataSource } from "typeorm";
 import jwt from "jsonwebtoken";
 import { User } from "../../src/entity/user.entity";
@@ -8,6 +7,7 @@ import { Roles } from "../../src/constants";
 import { RefreshToken } from "../../src/entity/refreshToken.entity";
 import { Config } from "../../src/config/config";
 import { isJWT } from "../utils/truncate.tuils";
+import { AppDataSource } from "../../src/config/data_source";
 
 describe("POST /auth/refresh", () => {
     let connection: DataSource;

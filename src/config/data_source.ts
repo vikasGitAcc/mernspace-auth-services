@@ -1,5 +1,8 @@
 import { DataSource } from "typeorm";
 import { Config } from "./config.ts";
+import { User } from "../entity/user.entity.ts";
+import { RefreshToken } from "../entity/refreshToken.entity.ts";
+import { Tenant } from "../entity/tenant.entity.ts";
 
 export const AppDataSource = new DataSource({
     type: "postgres",
@@ -11,6 +14,10 @@ export const AppDataSource = new DataSource({
     //Don't use it in the production, Keep it always false
     synchronize: false,
     logging: false,
-    entities: ["src/entity/*.ts"],
-    migrations: ["src/migrations/*{.js,.ts}"],
+    entities:
+        process.env.NODE_ENV === "test"
+            ? [User, RefreshToken, Tenant]
+            : ["src/entity/**/*.ts"],
+    migrations:
+        process.env.NODE_ENV === "test" ? [] : ["src/migrations/**/*{.ts,.js}"],
 });
