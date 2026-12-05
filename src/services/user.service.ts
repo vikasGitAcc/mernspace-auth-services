@@ -12,7 +12,7 @@ export class UserServices {
             where: { email },
         });
         if (existingUser) {
-            const err = createHttpError(400, "email already exists!");
+            const err = createHttpError(409, "email already exists!");
             throw err;
         }
 
