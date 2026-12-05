@@ -93,14 +93,14 @@ describe("GET /tenant/list", () => {
         });
 
         it("should return 403 if user is not authorized", async () => {
-            const managerToken = jwks.token({
+            const customerToken = jwks.token({
                 sub: "1",
                 role: Roles.CUSTOMER,
             });
 
             const res = await request(app)
                 .get("/tenant/list")
-                .set("Cookie", [`accessToken=${managerToken};`]);
+                .set("Cookie", [`accessToken=${customerToken};`]);
 
             expect(res.statusCode).toBe(403);
         });

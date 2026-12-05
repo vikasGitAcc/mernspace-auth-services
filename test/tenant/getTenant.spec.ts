@@ -10,7 +10,7 @@ import type {
     GetTenantResponse,
 } from "../../src/types/tenant.types.ts";
 
-describe("GET /tenant/get", () => {
+describe("GET /tenant/:id", () => {
     let connection: DataSource;
     let jwks: ReturnType<typeof createJWKSMock>;
     let stopMock: () => void;

@@ -66,4 +66,20 @@ export class TenantController {
             return;
         }
     }
+
+    async delete(req: Request, res: Response, next: NextFunction) {
+        try {
+            const result = await this.tenantService.delete(
+                Number(req.params.id)
+            );
+            this.logger.info(
+                "Tenant has been removed from the database successfully",
+                result
+            );
+            return res.json({ id: req.params.id });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
 }

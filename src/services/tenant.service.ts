@@ -20,4 +20,8 @@ export class TenantService {
     async get(id: number) {
         return await this.tenantRepository.findOne({ where: { id } });
     }
+
+    async delete(id: number) {
+        return await this.tenantRepository.delete({ id });
+    }
 }

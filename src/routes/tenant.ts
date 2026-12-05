@@ -46,4 +46,12 @@ router.get(
         tenantController.get(req as GetTenantRequest, res, next)
 );
 
+router.delete(
+    "/:id",
+    authenticate,
+    canAccess([Roles.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) =>
+        tenantController.delete(req, res, next)
+);
+
 export default router;
