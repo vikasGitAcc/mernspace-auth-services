@@ -77,11 +77,12 @@ export class TenantController {
             const result = await this.tenantService.delete(
                 Number(req.params.id)
             );
+
             this.logger.info(
                 "Tenant has been removed from the database successfully",
                 result
             );
-            return res.json({ id: req.params.id });
+            return res.json({ result });
         } catch (err) {
             next(err);
             return;
