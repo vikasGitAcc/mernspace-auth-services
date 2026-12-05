@@ -1,8 +1,11 @@
 import { Router } from "express";
 import type { Request, Response, NextFunction } from "express";
 import { TenantController } from "../controllers/TenantController";
-import type { CreateTenantRequest } from "../types/tenant.types";
-import { TenantService } from "../services/tenant.service";
+import type {
+    CreateTenantRequest,
+    GetTenantRequest,
+} from "../types/tenant.types";
+import { TenantService } from "../services/tenant.service.ts";
 import { logger } from "../config/winston";
 import { AppDataSource } from "../config/data_source";
 import { Tenant } from "../entity/tenant.entity";
@@ -33,6 +36,14 @@ router.get(
     canAccess([Roles.ADMIN]),
     async (req: Request, res: Response, next: NextFunction) =>
         tenantController.list(req, res, next)
+);
+
+router.get(
+    "/:id",
+    authenticate,
+    canAccess([Roles.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) =>
+        tenantController.get(req as GetTenantRequest, res, next)
 );
 
 export default router;

@@ -4,10 +4,10 @@ import type {
     LoginUserRequest,
     RegisterUserRequest,
 } from "../types/user.types.ts";
-import type { UserServices } from "../services/user.services.ts";
+import type { UserServices } from "../services/user.service.ts";
 import type { Logger } from "winston";
 import { validationResult } from "express-validator";
-import type { TokenService } from "../services/token.services.ts";
+import type { TokenService } from "../services/token.service.ts";
 import type { CredentialService } from "../services/credentials.service.ts";
 import createHttpError from "http-errors";
 

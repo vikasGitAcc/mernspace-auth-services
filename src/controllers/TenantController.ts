@@ -1,8 +1,12 @@
 import type { Request, NextFunction, Response } from "express";
-import type { CreateTenantRequest } from "../types/tenant.types";
+import type {
+    CreateTenantRequest,
+    GetTenantRequest,
+} from "../types/tenant.types";
 import type { TenantService } from "../services/tenant.service";
 import type { Logger } from "winston";
 import { validationResult } from "express-validator";
+import createHttpError from "http-errors";
 
 export class TenantController {
     constructor(
@@ -40,6 +44,23 @@ export class TenantController {
         try {
             const tenants = await this.tenantService.list();
             return res.json({ tenants });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
+
+    async get(req: GetTenantRequest, res: Response, next: NextFunction) {
+        try {
+            const tenant = await this.tenantService.get(Number(req.params.id));
+            if (!tenant) {
+                const error = createHttpError(
+                    404,
+                    "Requested tenant not present in the database!"
+                );
+                throw error;
+            }
+            return res.json({ tenant });
         } catch (err) {
             next(err);
             return;

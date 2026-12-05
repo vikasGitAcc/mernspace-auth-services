@@ -12,3 +12,21 @@ export interface CreateTenantRequest extends Request {
 export interface TenantListResponse {
     tenants: object[];
 }
+
+export interface CreateTenantResponse {
+    id: number;
+}
+
+export interface GetTenantResponse {
+    tenant: {
+        id: number;
+        name: string;
+        address: string;
+    };
+}
+
+export interface GetTenantRequest extends Request {
+    params: {
+        id: string;
+    };
+}
