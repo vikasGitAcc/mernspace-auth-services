@@ -43,6 +43,7 @@ export class TenantController {
     async list(req: Request, res: Response, next: NextFunction) {
         try {
             const tenants = await this.tenantService.list();
+            this.logger.info("Tenants list has been fetched successfully");
             return res.json({ tenants });
         } catch (err) {
             next(err);
@@ -60,6 +61,10 @@ export class TenantController {
                 );
                 throw error;
             }
+            this.logger.info(
+                "Tenant record has been fetched successfully",
+                tenant
+            );
             return res.json({ tenant });
         } catch (err) {
             next(err);
