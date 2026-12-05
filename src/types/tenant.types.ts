@@ -8,3 +8,7 @@ export interface TenantData {
 export interface CreateTenantRequest extends Request {
     body: TenantData;
 }
+
+export interface TenantListResponse {
+    tenants: object[];
+}

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { Response, NextFunction } from "express";
+import type { Request, Response, NextFunction } from "express";
 import { TenantController } from "../controllers/TenantController";
 import type { CreateTenantRequest } from "../types/tenant.types";
 import { TenantService } from "../services/tenant.service";
@@ -21,10 +21,18 @@ const tenantController = new TenantController(tenantService, logger);
 router.post(
     "/",
     authenticate,
-    canAccess([Roles.CUSTOMER]),
+    canAccess([Roles.ADMIN]),
     createTenantRequest,
     async (req: CreateTenantRequest, res: Response, next: NextFunction) =>
         tenantController.create(req, res, next)
+);
+
+router.get(
+    "/list",
+    authenticate,
+    canAccess([Roles.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) =>
+        tenantController.list(req, res, next)
 );
 
 export default router;

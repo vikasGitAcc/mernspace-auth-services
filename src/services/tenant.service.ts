@@ -12,4 +12,8 @@ export class TenantService {
         });
         return tenant;
     }
+
+    async list() {
+        return await this.tenantRepository.find();
+    }
 }

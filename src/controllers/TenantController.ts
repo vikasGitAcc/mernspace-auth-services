@@ -1,4 +1,4 @@
-import type { NextFunction, Response } from "express";
+import type { Request, NextFunction, Response } from "express";
 import type { CreateTenantRequest } from "../types/tenant.types";
 import type { TenantService } from "../services/tenant.service";
 import type { Logger } from "winston";
@@ -30,6 +30,16 @@ export class TenantController {
             });
 
             res.status(201).json({ id: tenant.id });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
+
+    async list(req: Request, res: Response, next: NextFunction) {
+        try {
+            const tenants = await this.tenantService.list();
+            return res.json({ tenants });
         } catch (err) {
             next(err);
             return;
