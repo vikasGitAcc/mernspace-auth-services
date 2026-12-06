@@ -6,6 +6,7 @@ import { Tenant } from "../../src/entity/tenant.entity.ts";
 import { createJWKSMock } from "mock-jwks";
 import { Roles } from "../../src/constants/index.ts";
 import type { ReturnIdResponse } from "../../src/types/user.types.ts";
+import { User } from "../../src/entity/user.entity.ts";
 
 describe("delete /users/:id", () => {
     let connection: DataSource;
@@ -66,58 +67,64 @@ describe("delete /users/:id", () => {
             expect(res.statusCode).toBe(200);
         });
 
-        // it("should remove the requested tenant from the database", async () => {
-        //     const tenantData = {
-        //         name: "Tenant_name",
-        //         address: "Tenant_address",
-        //     };
+        it("should remove the manager from the database", async () => {
+            const tenantData = {
+                name: "tenant_name",
+                address: "tenant_address",
+            };
 
-        //     const adminToken = jwks.token({
-        //         sub: "1",
-        //         role: Roles.ADMIN,
-        //     });
+            const adminToken = jwks.token({
+                sub: "1",
+                role: Roles.ADMIN,
+            });
 
-        //     const newTenantRes = await request(app)
-        //         .post("/tenant")
-        //         .set("Cookie", [`accessToken=${adminToken};`])
-        //         .send(tenantData);
+            const tenantRepository = AppDataSource.getRepository(Tenant);
+            const tenant = await tenantRepository.save({ ...tenantData });
 
-        //     const tenantRepository = AppDataSource.getRepository(Tenant);
-        //     const tenants = await tenantRepository.find();
+            const userData = {
+                firstname: "VIKAS",
+                lastname: "SINGH",
+                email: "vikas@spec.space",
+                password: "secret123",
+                tenant: tenant,
+            };
 
-        //     expect(tenants).toHaveLength(1);
-        //     expect(tenants[0]?.id).toBe(
-        //         (newTenantRes.body as CreateTenantResponse).id
-        //     );
+            const newUser = await request(app)
+                .post("/users")
+                .set("Cookie", [`accessToken=${adminToken};`])
+                .send(userData);
 
-        //     await request(app)
-        //         .delete(
-        //             `/tenant/${(newTenantRes.body as CreateTenantResponse).id}`
-        //         )
-        //         .set("Cookie", [`accessToken=${adminToken};`]);
+            const userRepository = AppDataSource.getRepository(User);
+            const users = await userRepository.find();
+            expect(users).not.toHaveLength(0);
+            expect(users[0]?.role).toBe(Roles.MANAGER);
 
-        //     const tenants_again = await tenantRepository.find();
-        //     expect(tenants_again).toHaveLength(0);
-        // });
+            await request(app)
+                .delete(`/users/${(newUser.body as ReturnIdResponse).id}`)
+                .set("Cookie", [`accessToken=${adminToken};`]);
+
+            const no_users = await userRepository.find();
+            expect(no_users).toHaveLength(0);
+        });
     });
 
-    // describe("Given missing fields", () => {
-    //     it("should return 401 if user is not authenticated", async () => {
-    //         const res = await request(app).delete("/tenant/123");
-    //         expect(res.statusCode).toBe(401);
-    //     });
+    describe("Given missing fields", () => {
+        it("should return 401 if user is not authenticated", async () => {
+            const res = await request(app).delete("/users/123");
+            expect(res.statusCode).toBe(401);
+        });
 
-    //     it("should return 403 if user is not authorized", async () => {
-    //         const customerToken = jwks.token({
-    //             sub: "1",
-    //             role: Roles.CUSTOMER,
-    //         });
+        it("should return 403 if user is not authorized", async () => {
+            const customerToken = jwks.token({
+                sub: "1",
+                role: Roles.CUSTOMER,
+            });
 
-    //         const res = await request(app)
-    //             .delete("/tenant/123")
-    //             .set("Cookie", [`accessToken=${customerToken};`]);
+            const res = await request(app)
+                .delete("/users/123")
+                .set("Cookie", [`accessToken=${customerToken};`]);
 
-    //         expect(res.statusCode).toBe(403);
-    //     });
-    // });
+            expect(res.statusCode).toBe(403);
+        });
+    });
 });

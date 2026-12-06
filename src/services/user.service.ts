@@ -43,4 +43,8 @@ export class UserServices {
     async findById(id: number) {
         return await this.userRepository.findOne({ where: { id } });
     }
+
+    async deleteById(id: number) {
+        return await this.userRepository.delete({ id });
+    }
 }

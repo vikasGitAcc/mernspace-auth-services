@@ -9,12 +9,13 @@ import { UserController } from "../controllers/UserController.ts";
 import { UserServices } from "../services/user.service.ts";
 import { AppDataSource } from "../config/data_source.ts";
 import { User } from "../entity/user.entity.ts";
+import { logger } from "../config/winston.ts";
 
 const router = Router();
 
 const userRepository = AppDataSource.getRepository(User);
 const userServices = new UserServices(userRepository);
-const userControler = new UserController(userServices);
+const userControler = new UserController(userServices, logger);
 
 router.post(
     "/",
@@ -41,12 +42,12 @@ router.post(
 //         tenantController.get(req as GetTenantRequest, res, next)
 // );
 
-// router.delete(
-//     "/:id",
-//     authenticate,
-//     canAccess([Roles.ADMIN]),
-//     async (req: Request, res: Response, next: NextFunction) =>
-//         tenantController.delete(req, res, next)
-// );
+router.delete(
+    "/:id",
+    authenticate,
+    canAccess([Roles.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) =>
+        userControler.delete(req, res, next)
+);
 
 export default router;
