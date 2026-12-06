@@ -130,7 +130,7 @@ describe("/auth/register", () => {
             expect(users[0]?.password).toMatch(/^\$2b\$\d+\$/);
         });
 
-        it("should return 400 if email already exists in the database", async () => {
+        it("should return 409 if email already exists in the database", async () => {
             const userData = {
                 firstname: "vikas",
                 lastname: "singh",
@@ -144,7 +144,7 @@ describe("/auth/register", () => {
                 .send(userData);
             const users = await userRepository.find();
 
-            expect(response.statusCode).toBe(400);
+            expect(response.statusCode).toBe(409);
             expect(users).toHaveLength(1);
         });
 
@@ -230,6 +230,28 @@ describe("/auth/register", () => {
             const refreshTokens = await refreshTokenRepo.find();
 
             expect(refreshTokens).toHaveLength(1);
+        });
+
+        it("should store firstname and lastname in lowercase after trimming the whitespaces in the database", async () => {
+            const userData = {
+                firstname: " VIKAS ",
+                lastname: "SiNGH ",
+                email: "vikas@spec.space",
+                password: "Secret123",
+            };
+
+            await request(app).post("/auth/register").send(userData);
+
+            const userRepository = AppDataSource.getRepository(User);
+            const users = await userRepository.find();
+
+            expect(users).toHaveLength(1);
+            expect(users[0]?.firstname).toBe(
+                userData.firstname.trim().toLowerCase()
+            );
+            expect(users[0]?.lastname).toBe(
+                userData.lastname.trim().toLowerCase()
+            );
         });
     });
 
@@ -345,6 +367,21 @@ describe("/auth/register", () => {
                 .post("/auth/register")
                 .send(userData);
             expect(response.statusCode).toBe(400);
+        });
+
+        it("should store email in lowercase after trimming whitespace", async () => {
+            const userData = {
+                firstname: "vikas",
+                lastname: "singh",
+                email: "  ViKas@sPec.space ",
+                password: "secret123",
+            };
+
+            await request(app).post("/auth/register").send(userData);
+
+            const userRepository = AppDataSource.getRepository(User);
+            const users = await userRepository.find();
+            expect(users[0]?.email).toBe(userData.email.trim().toLowerCase());
         });
     });
 });

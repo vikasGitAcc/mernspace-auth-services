@@ -84,6 +84,23 @@ describe("POST /auth/login", () => {
             expect(isJWT(accessToken)).toBe(true);
             expect(isJWT(refreshToken)).toBe(true);
         });
+
+        it("should return 200 if email is same but not in lowercase", async () => {
+            const userData = {
+                firstname: "vikas",
+                lastname: "singh",
+                email: "  ViKas@sPec.space ",
+                password: "secret123",
+            };
+
+            await request(app).post("/auth/register").send(userData);
+
+            const res = await request(app)
+                .post("/auth/login")
+                .send({ email: "  viKAs@sPeC.space", password: "secret123" });
+
+            expect(res.statusCode).toBe(200);
+        });
     });
 
     describe("Given missing fields", () => {

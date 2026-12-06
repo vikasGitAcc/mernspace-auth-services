@@ -10,6 +10,7 @@ import { validationResult } from "express-validator";
 import type { TokenService } from "../services/token.service.ts";
 import type { CredentialService } from "../services/credentials.service.ts";
 import createHttpError from "http-errors";
+import { Roles } from "../constants/index.ts";
 
 export class AuthController {
     private userService: UserServices;
@@ -49,6 +50,7 @@ export class AuthController {
                 lastname,
                 email,
                 password,
+                role: Roles.CUSTOMER,
             });
 
             this.logger.info("User has been registered successfully", {

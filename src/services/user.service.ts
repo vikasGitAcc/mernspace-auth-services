@@ -1,13 +1,12 @@
 import type { Repository } from "typeorm";
 import { User } from "../entity/user.entity";
 import type { UserData } from "../types/user.types";
-import { Roles } from "../constants";
 import bcrypt from "bcrypt";
 import createHttpError from "http-errors";
 
 export class UserServices {
     constructor(private userRepository: Repository<User>) {}
-    async create({ firstname, lastname, email, password }: UserData) {
+    async create({ firstname, lastname, email, password, role }: UserData) {
         const existingUser = await this.userRepository.findOne({
             where: { email },
         });
@@ -24,7 +23,7 @@ export class UserServices {
             lastname,
             email,
             password: hashedPassword,
-            role: Roles.CUSTOMER,
+            role,
         });
     }
 

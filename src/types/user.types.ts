@@ -5,6 +5,7 @@ export interface UserData {
     lastname: string;
     email: string;
     password: string;
+    role: string;
 }
 
 export interface loginData {
@@ -40,4 +41,8 @@ export type tokenPayload = {
 
 export interface RefreshAuthRequest extends Request {
     auth: { sub: string; role: string; iat: number; exp: number; jti: string };
+}
+
+export interface ReturnIdResponse {
+    id: number;
 }

@@ -8,6 +8,7 @@ import type { HttpError } from "http-errors";
 import authRouter from "./routes/auth.ts";
 import cookieParser from "cookie-parser";
 import tenantRouter from "./routes/tenant.ts";
+import userRouter from "./routes/user.ts";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.static("public", { dotfiles: "allow" }));
 
 app.use("/auth", authRouter);
 app.use("/tenant", tenantRouter);
+app.use("/users", userRouter);
 
 app.get("/", (req, res) => {
     res.send("Welcome");

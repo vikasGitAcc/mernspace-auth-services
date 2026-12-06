@@ -5,9 +5,11 @@ export default checkSchema({
         errorMessage: "Email is required!",
         notEmpty: true,
         trim: true,
+        toLowerCase: true,
     },
     password: {
         errorMessage: "Password is required!",
+        trim: true,
         notEmpty: true,
     },
 });

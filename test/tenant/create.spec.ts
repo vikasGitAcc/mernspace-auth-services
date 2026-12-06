@@ -49,7 +49,7 @@ describe("POST /tenant", () => {
             expect(res.statusCode).toBe(201);
         });
 
-        it("should verify that the tenant is created in the database", async () => {
+        it("should persist the tenant in the database", async () => {
             const tenantData = {
                 name: "Tenant name",
                 address: "Tenant address",
@@ -69,8 +69,10 @@ describe("POST /tenant", () => {
             const tenants = await tenantRepository.find();
 
             expect(tenants).toHaveLength(1);
-            expect(tenants[0]?.name).toBe(tenantData.name);
-            expect(tenants[0]?.address).toBe(tenantData.address);
+            expect(tenants[0]?.name).toBe(tenantData.name.trim().toLowerCase());
+            expect(tenants[0]?.address).toBe(
+                tenantData.address.trim().toLowerCase()
+            );
         });
     });
 
