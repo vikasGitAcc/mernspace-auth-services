@@ -87,12 +87,12 @@ describe("GET /tenant/list", () => {
     });
 
     describe("Given missing fields", () => {
-        it("should return 401 if user is not authenticated", async () => {
+        it("should return 401 if tenant is not authenticated", async () => {
             const res = await request(app).get("/tenant/list");
             expect(res.statusCode).toBe(401);
         });
 
-        it("should return 403 if user is not authorized", async () => {
+        it("should return 403 if tenant is not authorized", async () => {
             const customerToken = jwks.token({
                 sub: "1",
                 role: Roles.CUSTOMER,
