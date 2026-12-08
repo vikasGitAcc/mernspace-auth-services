@@ -15,13 +15,11 @@ import type { AuthRequest } from "../types/user.types.ts";
 import validateRefreshToken from "../middlewares/validateRefreshToken.ts";
 import type { RefreshAuthRequest } from "../types/user.types.ts";
 import authenticateRefreshToken from "../middlewares/authenticateRefreshToken.ts";
-import { Tenant } from "../entity/tenant.entity.ts";
 
 const router = express.Router();
 const userRespository = AppDataSource.getRepository(User);
 const refreshTokenRepo = AppDataSource.getRepository(RefreshToken);
-const tenantRepository = AppDataSource.getRepository(Tenant);
-const userService = new UserServices(userRespository, tenantRepository);
+const userService = new UserServices(userRespository);
 const tokenService = new TokenService(refreshTokenRepo);
 const credentialService = new CredentialService();
 const authController = new AuthController(

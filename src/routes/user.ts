@@ -10,13 +10,11 @@ import { UserServices } from "../services/user.service.ts";
 import { AppDataSource } from "../config/data_source.ts";
 import { User } from "../entity/user.entity.ts";
 import { logger } from "../config/winston.ts";
-import { Tenant } from "../entity/tenant.entity.ts";
 
 const router = Router();
 
 const userRepository = AppDataSource.getRepository(User);
-const tenantRepository = AppDataSource.getRepository(Tenant);
-const userServices = new UserServices(userRepository, tenantRepository);
+const userServices = new UserServices(userRepository);
 const userController = new UserController(userServices, logger);
 
 router.post(

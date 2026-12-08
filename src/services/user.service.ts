@@ -3,13 +3,9 @@ import { User } from "../entity/user.entity";
 import type { UserData } from "../types/user.types";
 import bcrypt from "bcrypt";
 import createHttpError from "http-errors";
-import type { Tenant } from "../entity/tenant.entity";
 
 export class UserServices {
-    constructor(
-        private userRepository: Repository<User>,
-        private tenantRepository: Repository<Tenant>
-    ) {}
+    constructor(private userRepository: Repository<User>) {}
 
     async findByEmail(email: string) {
         const user = await this.userRepository.findOne({
