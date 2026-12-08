@@ -1,7 +1,7 @@
 import type { Request } from "express";
 
 export interface TenantData {
-    name: string;
+    name?: string;
     address: string;
 }
 
