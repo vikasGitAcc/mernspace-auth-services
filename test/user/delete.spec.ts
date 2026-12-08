@@ -9,7 +9,7 @@ import {
 import { TestTenantData, TestUserData } from "../utils/index.ts";
 import { createTenant, createUser } from "../utils/create.ts";
 import { httpCall } from "../utils/htttpCall.ts";
-import { getAllUsers } from "../utils/getAll.ts";
+import { getAllUsers } from "../utils/get.ts";
 
 describe("delete /users/:id", () => {
     let connection: DataSource;

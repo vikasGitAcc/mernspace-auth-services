@@ -1,6 +1,7 @@
 import type { Repository } from "typeorm";
 import { Tenant } from "../entity/tenant.entity";
 import type { TenantData } from "../types/tenant.types";
+import createHttpError from "http-errors";
 
 export class TenantService {
     constructor(private tenantRepository: Repository<Tenant>) {}
@@ -23,5 +24,13 @@ export class TenantService {
 
     async delete(id: number) {
         return await this.tenantRepository.delete({ id });
+    }
+
+    async updateById(id: number, data: Partial<TenantData>) {
+        if (Object.keys(data).length === 0) {
+            throw createHttpError(400, "No properties provided for update");
+        }
+
+        return await this.tenantRepository.update(id, data);
     }
 }

@@ -90,4 +90,36 @@ export class TenantController {
             return;
         }
     }
+
+    async updateById(
+        req: CreateTenantRequest,
+        res: Response,
+        next: NextFunction
+    ) {
+        const { name, address } = req.body;
+        const tenantId = req.params.id;
+        if (isNaN(Number(tenantId))) {
+            const err = createHttpError(400, "Invalid url param");
+            next(err);
+            return;
+        }
+
+        this.logger.debug("Request for updating a tenant", req.body);
+
+        try {
+            await this.tenantService.updateById(Number(tenantId), {
+                name,
+                address,
+            });
+
+            this.logger.info("Tenant has been updated", { id: tenantId });
+            return res.json({
+                message: "Tenant has been updated",
+                id: tenantId,
+            });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
 }

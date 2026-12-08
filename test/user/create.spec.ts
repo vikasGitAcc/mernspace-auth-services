@@ -11,7 +11,7 @@ import { createUser } from "../utils/create.ts";
 import { createTenant } from "../utils/create.ts";
 import { httpCall } from "../utils/htttpCall.ts";
 import { TestTenantData, TestUserData } from "../utils/index.ts";
-import { getAllUsers } from "../utils/getAll.ts";
+import { getAllUsers } from "../utils/get.ts";
 
 describe("POST /users/", () => {
     let connection: DataSource;
