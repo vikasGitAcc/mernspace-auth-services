@@ -1,12 +1,15 @@
 import type { DataSource } from "typeorm";
-import request from "supertest";
-import { app } from "../../src/app.ts";
 import { AppDataSource } from "../../src/config/data_source.ts";
-import { Tenant } from "../../src/entity/tenant.entity.ts";
 import { createJWKSMock } from "mock-jwks";
 import { Roles } from "../../src/constants/index.ts";
-import type { ReturnIdResponse } from "../../src/types/user.types.ts";
-import { User } from "../../src/entity/user.entity.ts";
+import {
+    RequestTypes,
+    type ReturnIdResponse,
+} from "../../src/types/user.types.ts";
+import { TestTenantData, TestUserData } from "../utils/index.ts";
+import { createTenant, createUser } from "../utils/create.ts";
+import { httpCall } from "../utils/htttpCall.ts";
+import { getAllUsers } from "../utils/getAll.ts";
 
 describe("delete /users/:id", () => {
     let connection: DataSource;
@@ -34,83 +37,68 @@ describe("delete /users/:id", () => {
 
     describe("Given all fields", () => {
         it("should return the status code 200", async () => {
-            const tenantData = {
-                name: "tenant_name",
-                address: "tenant_address",
-            };
-
             const adminToken = jwks.token({
                 sub: "1",
                 role: Roles.ADMIN,
             });
 
-            const tenantRepository = AppDataSource.getRepository(Tenant);
-            const tenant = await tenantRepository.save({ ...tenantData });
+            const userData = { ...TestUserData, role: Roles.CUSTOMER };
 
-            const userData = {
-                firstname: "VIKAS",
-                lastname: "SINGH",
-                email: "vikas@spec.space",
-                password: "secret123",
-                tenant: tenant,
-            };
+            const user = await createUser(userData, connection);
 
-            const newUser = await request(app)
-                .post("/users")
-                .set("Cookie", [`accessToken=${adminToken};`])
-                .send(userData);
-
-            const res = await request(app)
-                .delete(`/users/${(newUser.body as ReturnIdResponse).id}`)
-                .set("Cookie", [`accessToken=${adminToken};`]);
+            const res = await httpCall(
+                RequestTypes.DELETE,
+                `/users/${user.id}`,
+                null,
+                adminToken
+            );
 
             expect(res.statusCode).toBe(200);
         });
 
         it("should remove the manager from the database", async () => {
-            const tenantData = {
-                name: "tenant_name",
-                address: "tenant_address",
-            };
+            const tenantData = { ...TestTenantData, name: "LakhanPal" };
 
             const adminToken = jwks.token({
                 sub: "1",
                 role: Roles.ADMIN,
             });
 
-            const tenantRepository = AppDataSource.getRepository(Tenant);
-            const tenant = await tenantRepository.save({ ...tenantData });
+            const tenant = await createTenant(tenantData, connection);
 
             const userData = {
-                firstname: "VIKAS",
-                lastname: "SINGH",
+                ...TestUserData,
                 email: "vikas@spec.space",
-                password: "secret123",
-                tenant: tenant,
+                role: Roles.MANAGER,
+                tenantId: tenant.id,
             };
 
-            const newUser = await request(app)
-                .post("/users")
-                .set("Cookie", [`accessToken=${adminToken};`])
-                .send(userData);
+            const user = await httpCall(
+                RequestTypes.POST,
+                "/users/create",
+                userData,
+                adminToken
+            );
 
-            const userRepository = AppDataSource.getRepository(User);
-            const users = await userRepository.find();
+            const users = await getAllUsers(connection);
             expect(users).not.toHaveLength(0);
             expect(users[0]?.role).toBe(Roles.MANAGER);
 
-            await request(app)
-                .delete(`/users/${(newUser.body as ReturnIdResponse).id}`)
-                .set("Cookie", [`accessToken=${adminToken};`]);
+            await httpCall(
+                RequestTypes.DELETE,
+                `/users/${(user.body as ReturnIdResponse).id}`,
+                null,
+                adminToken
+            );
 
-            const no_users = await userRepository.find();
+            const no_users = await getAllUsers(connection);
             expect(no_users).toHaveLength(0);
         });
     });
 
     describe("Given missing fields", () => {
         it("should return 401 if user is not authenticated", async () => {
-            const res = await request(app).delete("/users/123");
+            const res = await httpCall(RequestTypes.DELETE, "/users/123");
             expect(res.statusCode).toBe(401);
         });
 
@@ -120,9 +108,12 @@ describe("delete /users/:id", () => {
                 role: Roles.CUSTOMER,
             });
 
-            const res = await request(app)
-                .delete("/users/123")
-                .set("Cookie", [`accessToken=${customerToken};`]);
+            const res = await httpCall(
+                RequestTypes.DELETE,
+                "/users/123",
+                null,
+                customerToken
+            );
 
             expect(res.statusCode).toBe(403);
         });
