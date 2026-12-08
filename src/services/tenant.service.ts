@@ -17,7 +17,7 @@ export class TenantService {
         return await this.tenantRepository.find();
     }
 
-    async get(id: number) {
+    async getById(id: number) {
         return await this.tenantRepository.findOne({ where: { id } });
     }
 

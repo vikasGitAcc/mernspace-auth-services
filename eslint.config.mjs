@@ -17,5 +17,6 @@ export default defineConfig({
         "no-console": "error",
         // "no-var": "error",
         "dot-notation": "error",
+        "@typescript-eslint/no-explicit-any": "off",
     },
 });

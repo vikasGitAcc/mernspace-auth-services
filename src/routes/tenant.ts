@@ -43,7 +43,7 @@ router.get(
     authenticate,
     canAccess([Roles.ADMIN]),
     async (req: Request, res: Response, next: NextFunction) =>
-        tenantController.get(req as GetTenantRequest, res, next)
+        tenantController.findById(req as GetTenantRequest, res, next)
 );
 
 router.delete(

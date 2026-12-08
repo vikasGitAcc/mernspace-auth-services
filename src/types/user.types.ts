@@ -1,11 +1,13 @@
 import type { Request } from "express";
+import type { Tenant } from "../entity/tenant.entity";
 
 export interface UserData {
     firstname: string;
     lastname: string;
-    email: string;
+    email?: string;
     password: string;
-    role: string;
+    role?: string;
+    tenantId?: number;
 }
 
 export interface loginData {
@@ -45,4 +47,29 @@ export interface RefreshAuthRequest extends Request {
 
 export interface ReturnIdResponse {
     id: number;
+}
+
+export interface UsersListResponse {
+    users: object[];
+}
+
+export interface USER {
+    id: number;
+    firstname: string;
+    lastname: string;
+    email: string;
+    password: string;
+    role: string;
+    tenant: Tenant;
+}
+
+export interface FindUserResponse {
+    user: USER;
+}
+
+export enum RequestTypes {
+    POST = "post",
+    GET = "get",
+    DELETE = "delete",
+    PATCH = "patch",
 }

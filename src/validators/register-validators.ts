@@ -1,4 +1,5 @@
 import { checkSchema } from "express-validator";
+import { Roles } from "../constants";
 
 export default checkSchema({
     email: {
@@ -30,6 +31,23 @@ export default checkSchema({
             options: { min: 8 },
             errorMessage: "Password must be at least 8 characters long!",
         },
+    },
+
+    role: {
+        optional: true,
+        isIn: {
+            options: [Object.values(Roles)],
+            errorMessage: "Invalid role!",
+        },
+    },
+
+    tenantId: {
+        optional: true,
+        isInt: {
+            options: { min: 1 },
+            errorMessage: "Tenant ID must be a valid positive number!",
+        },
+        toInt: true,
     },
 });
 

@@ -51,9 +51,11 @@ export class TenantController {
         }
     }
 
-    async get(req: GetTenantRequest, res: Response, next: NextFunction) {
+    async findById(req: GetTenantRequest, res: Response, next: NextFunction) {
         try {
-            const tenant = await this.tenantService.get(Number(req.params.id));
+            const tenant = await this.tenantService.getById(
+                Number(req.params.id)
+            );
             if (!tenant) {
                 const error = createHttpError(
                     404,
