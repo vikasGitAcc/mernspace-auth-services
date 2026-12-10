@@ -7,9 +7,19 @@ const tsJestTransformCfg = createDefaultEsmPreset({
 export default {
     testEnvironment: "node",
 
+    collectCoverage: true,
+    coverageProvider: "v8",
+    collectCoverageFrom: [
+        "src/**/*.ts",
+        "!test/**",
+        "!**/node_modules/**",
+        "!src/migrations/**"
+    ],
+
     extensionsToTreatAsEsm: [".ts"],
 
     transform: {
         ...tsJestTransformCfg,
-    },
+
+    }
 };

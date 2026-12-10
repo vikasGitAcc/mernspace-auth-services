@@ -10,7 +10,7 @@
         "lint:check": "eslint .",
         "lint:fix": "eslint . --fix",
         "prepare": "husky",
-        "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --verbose --runInBand",
+        "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --no-cache --coverage -all --verbose --runInBand",
         "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watchAll --verbose --runInBand",
         "migration:generate": "typeorm-ts-node-esm migration:generate -d src/config/data_source.ts",
         "migration:run": "typeorm-ts-node-esm migration:run -d src/config/data_source.ts",
