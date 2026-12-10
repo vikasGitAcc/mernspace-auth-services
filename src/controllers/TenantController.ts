@@ -2,8 +2,8 @@ import type { Request, NextFunction, Response } from "express";
 import type {
     CreateTenantRequest,
     GetTenantRequest,
-} from "../types/tenant.types";
-import type { TenantService } from "../services/tenant.service";
+} from "../types/tenant.types.ts";
+import type { TenantService } from "../services/tenant.service.ts";
 import type { Logger } from "winston";
 import { validationResult } from "express-validator";
 import createHttpError from "http-errors";

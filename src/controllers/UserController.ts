@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import type { UserServices } from "../services/user.service";
-import type { RegisterUserRequest } from "../types/user.types";
+import type { UserServices } from "../services/user.service.ts";
+import type { RegisterUserRequest } from "../types/user.types.ts";
 import { validationResult } from "express-validator";
 import createHttpError from "http-errors";
 import type { Logger } from "winston";

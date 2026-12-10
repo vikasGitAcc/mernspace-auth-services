@@ -1,6 +1,6 @@
 import type { Repository } from "typeorm";
-import { Tenant } from "../entity/tenant.entity";
-import type { TenantData } from "../types/tenant.types";
+import { Tenant } from "../entity/tenant.entity.ts";
+import type { TenantData } from "../types/tenant.types.ts";
 import createHttpError from "http-errors";
 
 export class TenantService {

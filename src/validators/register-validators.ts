@@ -1,5 +1,5 @@
 import { checkSchema } from "express-validator";
-import { Roles } from "../constants";
+import { Roles } from "../constants/index.ts";
 
 export default checkSchema({
     email: {

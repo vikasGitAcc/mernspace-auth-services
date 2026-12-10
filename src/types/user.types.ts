@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import type { Tenant } from "../entity/tenant.entity";
+import type { Tenant } from "../entity/tenant.entity.ts";
 
 export interface UserData {
     firstname: string;

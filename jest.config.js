@@ -13,13 +13,12 @@ export default {
         "src/**/*.ts",
         "!test/**",
         "!**/node_modules/**",
-        "!src/migrations/**"
+        "!src/migrations/**",
     ],
 
     extensionsToTreatAsEsm: [".ts"],
 
     transform: {
         ...tsJestTransformCfg,
-
-    }
+    },
 };

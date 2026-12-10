@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import type { AuthRequest } from "../types/user.types";
+import type { AuthRequest } from "../types/user.types.ts";
 import createHttpError from "http-errors";
 
 export const canAccess = (roles: string[]) => {

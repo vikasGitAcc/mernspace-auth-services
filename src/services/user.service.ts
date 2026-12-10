@@ -1,6 +1,6 @@
 import type { Repository } from "typeorm";
-import { User } from "../entity/user.entity";
-import type { UserData } from "../types/user.types";
+import { User } from "../entity/user.entity.ts";
+import type { UserData } from "../types/user.types.ts";
 import bcrypt from "bcrypt";
 import createHttpError from "http-errors";
 

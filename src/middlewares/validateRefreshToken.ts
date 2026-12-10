@@ -1,11 +1,11 @@
 import { expressjwt } from "express-jwt";
-import { Config } from "../config/config";
+import { Config } from "../config/config.ts";
 import type { Request } from "express-jwt";
-import type { authCookie } from "../types/user.types";
-import type { tokenPayload } from "../types/user.types";
-import { AppDataSource } from "../config/data_source";
-import { RefreshToken } from "../entity/refreshToken.entity";
-import { logger } from "../config/winston";
+import type { authCookie } from "../types/user.types.ts";
+import type { tokenPayload } from "../types/user.types.ts";
+import { AppDataSource } from "../config/data_source.ts";
+import { RefreshToken } from "../entity/refreshToken.entity.ts";
+import { logger } from "../config/winston.ts";
 
 export default expressjwt({
     secret: Config.REFRESH_TOKEN_SECRET!,

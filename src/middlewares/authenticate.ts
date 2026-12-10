@@ -1,8 +1,8 @@
 import { expressjwt } from "express-jwt";
 import jwksClient from "jwks-rsa";
-import { Config } from "../config/config";
+import { Config } from "../config/config.ts";
 import type { Request } from "express";
-import type { authCookie } from "../types/user.types";
+import type { authCookie } from "../types/user.types.ts";
 
 export default expressjwt({
     secret: jwksClient.expressJwtSecret({
