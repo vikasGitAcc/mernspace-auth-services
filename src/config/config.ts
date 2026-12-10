@@ -18,6 +18,7 @@ const {
     DB_HOST,
     REFRESH_TOKEN_SECRET,
     JWKS_URI,
+    PRIVATE_KEY,
 } = process.env;
 
 const Config = {
@@ -30,6 +31,7 @@ const Config = {
     DB_HOST,
     REFRESH_TOKEN_SECRET,
     JWKS_URI,
+    PRIVATE_KEY,
 };
 
 export { Config };

@@ -1,22 +1,19 @@
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import path from "path";
-import { readFileSync } from "fs";
-import { fileURLToPath } from "url";
 import { Config } from "../config/config.ts";
 import type { RefreshToken } from "../entity/refreshToken.entity.ts";
 import type { User } from "../entity/user.entity.ts";
 import type { Repository } from "typeorm";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import createHttpError from "http-errors";
 
 export class TokenService {
     constructor(private refreshTokenRepo: Repository<RefreshToken>) {}
     generateAccessToken(payload: JwtPayload) {
-        const privateKey = readFileSync(
-            path.join(__dirname, "../../certs/privateKey.pem"),
-            "utf-8"
-        );
+        if (!Config.PRIVATE_KEY) {
+            const err = createHttpError(500, "Private key is not set");
+            throw err;
+        }
+
+        const privateKey = Config.PRIVATE_KEY;
 
         const accessToken = jwt.sign(payload, privateKey, {
             algorithm: "RS256",
