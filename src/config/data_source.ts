@@ -17,7 +17,7 @@ export const AppDataSource = new DataSource({
     entities:
         process.env.NODE_ENV === "test"
             ? [User, RefreshToken, Tenant]
-            : ["src/entity/**/*.ts"],
+            : ["src/entity/**/*{.ts,.js}"],
     migrations:
         process.env.NODE_ENV === "test" ? [] : ["src/migrations/**/*{.ts,.js}"],
 });
