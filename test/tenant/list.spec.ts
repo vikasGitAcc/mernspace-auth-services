@@ -6,6 +6,15 @@ import { Tenant } from "../../src/entity/tenant.entity.ts";
 import { createJWKSMock } from "mock-jwks";
 import { Roles } from "../../src/constants/index.ts";
 import type { TenantListResponse } from "../../src/types/tenant.types.ts";
+import {
+    describe,
+    expect,
+    it,
+    beforeAll,
+    afterAll,
+    beforeEach,
+    afterEach,
+} from "@jest/globals";
 
 describe("GET /tenant/list", () => {
     let connection: DataSource;

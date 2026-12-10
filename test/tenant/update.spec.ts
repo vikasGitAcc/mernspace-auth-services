@@ -9,6 +9,15 @@ import {
     type ReturnIdResponse,
 } from "../../src/types/user.types.ts";
 import { Roles } from "../../src/constants/index.ts";
+import {
+    describe,
+    expect,
+    it,
+    beforeAll,
+    afterAll,
+    beforeEach,
+    afterEach,
+} from "@jest/globals";
 
 describe("PATCH /tenant/:id", () => {
     let connection: DataSource;

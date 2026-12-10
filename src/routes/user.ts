@@ -50,4 +50,12 @@ router.delete(
         userController.delete(req, res, next)
 );
 
+router.patch(
+    "/:id",
+    authenticate,
+    canAccess([Roles.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) =>
+        userController.updateById(req as RegisterUserRequest, res, next)
+);
+
 export default router;

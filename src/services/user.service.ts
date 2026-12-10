@@ -60,4 +60,12 @@ export class UserServices {
             tenant: tenantId ? { id: tenantId } : undefined,
         });
     }
+
+    async updateById(id: number, data: Partial<UserData>) {
+        if (Object.keys(data).length === 0) {
+            throw createHttpError(400, "No properties provided for update");
+        }
+
+        return this.userRepository.update(id, data);
+    }
 }

@@ -5,6 +5,15 @@ import { AppDataSource } from "../../src/config/data_source.ts";
 import { Tenant } from "../../src/entity/tenant.entity.ts";
 import { createJWKSMock } from "mock-jwks";
 import { Roles } from "../../src/constants/index.ts";
+import {
+    describe,
+    expect,
+    it,
+    beforeAll,
+    afterAll,
+    beforeEach,
+    afterEach,
+} from "@jest/globals";
 
 describe("POST /tenant", () => {
     let connection: DataSource;

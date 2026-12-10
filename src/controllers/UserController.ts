@@ -88,4 +88,37 @@ export class UserController {
             return;
         }
     }
+
+    async updateById(
+        req: RegisterUserRequest,
+        res: Response,
+        next: NextFunction
+    ) {
+        const { firstname, lastname, email, password, role, tenantId } =
+            req.body;
+        this.logger.debug("Request for updating a user", req.body);
+        if (isNaN(Number(req.params.id))) {
+            const err = createHttpError(400, "Invalid params id!");
+            next(err);
+            return;
+        }
+        try {
+            await this.userServices.updateById(Number(req.params.id), {
+                firstname,
+                lastname,
+                email,
+                password,
+                role,
+                tenantId,
+            });
+            this.logger.info("User has been updated", { id: req.params.id });
+            return res.json({
+                message: "User has been updated",
+                id: req.params.id,
+            });
+        } catch (err) {
+            next(err);
+            return;
+        }
+    }
 }

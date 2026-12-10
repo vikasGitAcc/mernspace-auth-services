@@ -2,13 +2,21 @@ import type { DataSource } from "typeorm";
 import request from "supertest";
 import { app } from "../../src/app.ts";
 import { AppDataSource } from "../../src/config/data_source.ts";
-// import { Tenant } from "../../src/entity/tenant.entity.ts";
 import { createJWKSMock } from "mock-jwks";
 import { Roles } from "../../src/constants/index.ts";
 import type {
     CreateTenantResponse,
     GetTenantResponse,
 } from "../../src/types/tenant.types.ts";
+import {
+    describe,
+    expect,
+    it,
+    beforeAll,
+    afterAll,
+    beforeEach,
+    afterEach,
+} from "@jest/globals";
 
 describe("GET /tenant/:id", () => {
     let connection: DataSource;
