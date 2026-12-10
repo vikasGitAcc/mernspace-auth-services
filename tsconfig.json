@@ -3,11 +3,13 @@
         // Environment setup & latest features
         "lib": ["ESNext", "ES6"],
         "target": "ESNext",
-        "module": "Preserve",
+        "module": "esnext",
         "moduleDetection": "force",
         "jsx": "react-jsx",
         "allowJs": true,
         "types": ["bun", "jest"],
+        "rootDir": "./",
+        "outDir": "./dist",
 
         //TypeORM
         "emitDecoratorMetadata": true,

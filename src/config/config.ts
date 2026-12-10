@@ -1,11 +1,10 @@
 import { config } from "dotenv";
-import path from "path";
 import { fileURLToPath } from "url";
 
-const __dirname = fileURLToPath(import.meta.url);
-const __root_dir = path.resolve(__dirname, "../../../");
 config({
-    path: path.join(__root_dir, `.env.${process.env.NODE_ENV || "dev"}`),
+    path: fileURLToPath(
+        new URL(`../../.env.${process.env.NODE_ENV || "dev"}`, import.meta.url)
+    ),
     quiet: true,
 });
 

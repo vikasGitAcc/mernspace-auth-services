@@ -15,7 +15,7 @@ import {
     afterEach,
 } from "@jest/globals";
 
-describe("POST /tenant", () => {
+describe("POST /tenant/create", () => {
     let connection: DataSource;
     let jwks: ReturnType<typeof createJWKSMock>;
     let stopMock: () => void;
@@ -52,7 +52,7 @@ describe("POST /tenant", () => {
             });
 
             const res = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenantData);
             expect(res.statusCode).toBe(201);
@@ -70,7 +70,7 @@ describe("POST /tenant", () => {
             });
 
             await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenantData);
 
@@ -91,7 +91,9 @@ describe("POST /tenant", () => {
                 name: "Tenant name",
                 address: "Tenant address",
             };
-            const res = await request(app).post("/tenant").send(tenantData);
+            const res = await request(app)
+                .post("/tenant/create")
+                .send(tenantData);
             expect(res.statusCode).toBe(401);
 
             const tenantRepository = connection.getRepository(Tenant);
@@ -112,7 +114,7 @@ describe("POST /tenant", () => {
             });
 
             const res = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${managerToken};`])
                 .send(tenantData);
 
