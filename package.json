@@ -14,7 +14,8 @@
         "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watchAll --verbose --runInBand",
         "migration:generate": "typeorm-ts-node-esm migration:generate -d src/config/data_source.ts",
         "migration:run": "typeorm-ts-node-esm migration:run -d src/config/data_source.ts",
-        "migration:create": "typeorm-ts-node-esm migration:create"
+        "migration:create": "typeorm-ts-node-esm migration:create",
+        "build": "tsc"
     },
     "devDependencies": {
         "@babel/preset-env": "^7.29.14",
