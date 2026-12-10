@@ -53,7 +53,7 @@ describe("delete /tenant/:id", () => {
             });
 
             const newTenantRes = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenantData);
 
@@ -86,7 +86,7 @@ describe("delete /tenant/:id", () => {
             });
 
             const newTenantRes = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenantData);
 

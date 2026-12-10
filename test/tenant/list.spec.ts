@@ -16,7 +16,7 @@ import {
     afterEach,
 } from "@jest/globals";
 
-describe("GET /tenant/list", () => {
+describe("GET /tenant/", () => {
     let connection: DataSource;
     let jwks: ReturnType<typeof createJWKSMock>;
     let stopMock: () => void;
@@ -48,7 +48,7 @@ describe("GET /tenant/list", () => {
             });
 
             const res = await request(app)
-                .get("/tenant/list")
+                .get("/tenant/")
                 .set("Cookie", [`accessToken=${adminToken};`]);
 
             expect(res.statusCode).toBe(200);
@@ -71,12 +71,12 @@ describe("GET /tenant/list", () => {
             });
 
             await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenant1);
 
             await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenant2);
 
@@ -86,7 +86,7 @@ describe("GET /tenant/list", () => {
             expect(tenants).toHaveLength(2);
 
             const res = await request(app)
-                .get("/tenant/list")
+                .get("/tenant/")
                 .set("Cookie", [`accessToken=${adminToken};`]);
 
             expect((res.body as TenantListResponse).tenants).toHaveLength(
@@ -97,7 +97,7 @@ describe("GET /tenant/list", () => {
 
     describe("Given missing fields", () => {
         it("should return 401 if tenant is not authenticated", async () => {
-            const res = await request(app).get("/tenant/list");
+            const res = await request(app).get("/tenant/");
             expect(res.statusCode).toBe(401);
         });
 
@@ -108,7 +108,7 @@ describe("GET /tenant/list", () => {
             });
 
             const res = await request(app)
-                .get("/tenant/list")
+                .get("/tenant/")
                 .set("Cookie", [`accessToken=${customerToken};`]);
 
             expect(res.statusCode).toBe(403);

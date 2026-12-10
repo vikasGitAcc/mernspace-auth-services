@@ -55,7 +55,7 @@ describe("GET /tenant/:id", () => {
             });
 
             const result = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenant1);
 
@@ -81,7 +81,7 @@ describe("GET /tenant/:id", () => {
             });
 
             const result = await request(app)
-                .post("/tenant")
+                .post("/tenant/create")
                 .set("Cookie", [`accessToken=${adminToken};`])
                 .send(tenant);
 
