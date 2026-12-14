@@ -1,7 +1,16 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
-        "types": ["node", "jest"]
+        "isolatedModules": true,
+        "noEmit": false
     },
-    "include": ["src/**/*.ts", "test/**/*.ts", "jest.config.ts"]
+    "include": [
+        "src/**/*.ts",
+        "test/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "coverage"
+    ]
 }
