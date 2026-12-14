@@ -23,7 +23,7 @@
         "verbatimModuleSyntax": true,
         "noEmit": false,
 
-        "rewriteRelativeImportExtensions": true,
+        "rewriteRelativeImportExtensions": false,
 
         // Best practices
         "strict": true,
