@@ -18,12 +18,10 @@
         "emitDecoratorMetadata": true,
         "strictPropertyInitialization": false,
 
-<<<<<<< HEAD
-=======
         "rewriteRelativeImportExtensions": false,
 
         // Best practices
->>>>>>> 031521fd167b79065c9f13a3a2576ae93bab4eb5
+
         "strict": true,
         "skipLibCheck": true,
         "noFallthroughCasesInSwitch": true,
