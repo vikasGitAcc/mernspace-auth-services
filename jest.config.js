@@ -1,7 +1,7 @@
 import { createDefaultEsmPreset } from "ts-jest";
 
 const tsJestTransformCfg = createDefaultEsmPreset({
-    tsconfig: "tsconfig.jest.json",
+    tsconfig: "tsconfig.test.json",
 }).transform;
 
 export default {

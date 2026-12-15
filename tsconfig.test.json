@@ -1,0 +1,46 @@
+{
+    "compilerOptions": {
+        // Environment setup & latest features
+        "lib": ["ESNext", "ES6"],
+        "target": "ESNext",
+        "module": "nodenext",
+        "moduleDetection": "force",
+        "jsx": "react-jsx",
+        "allowJs": true,
+        "types": ["bun", "jest"],
+        "rootDir": "./",
+        
+
+        //TypeORM
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+
+        "esModuleInterop": true,
+
+        // Bundler mode
+        "moduleResolution": "nodenext",
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+
+        "rewriteRelativeImportExtensions": false,
+
+        // Best practices
+        "strict": true,
+        "skipLibCheck": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+
+        // Some stricter flags (disabled by default)
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "noPropertyAccessFromIndexSignature": false,
+        "isolatedModules": true,
+
+        //For entities
+        "strictPropertyInitialization": false
+    },
+    "include": ["*.spec.ts", "test/", "jest.config.ts", "src/**/*.ts"],
+    "exclude": ["node_modules", "coverage", "dist"]
+}

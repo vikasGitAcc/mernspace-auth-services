@@ -1,41 +1,42 @@
 {
     "compilerOptions": {
-        // Environment setup & latest features
-        "lib": ["ESNext", "ES6"],
         "target": "ESNext",
-        "module": "esnext",
-        "moduleDetection": "force",
-        "jsx": "react-jsx",
-        "allowJs": true,
-        "types": ["bun", "jest"],
+        "lib": ["ESNext"],
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
         "rootDir": "./",
-        "outDir": "./dist",
 
-        //TypeORM
-        "emitDecoratorMetadata": true,
-        "experimentalDecorators": true,
+        "moduleDetection": "force",
+        "verbatimModuleSyntax": true,
 
         "esModuleInterop": true,
-
-        // Bundler mode
-        "moduleResolution": "bundler",
+        "allowSyntheticDefaultImports": true,
         "allowImportingTsExtensions": true,
-        "verbatimModuleSyntax": true,
         "noEmit": true,
 
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "strictPropertyInitialization": false,
+
+<<<<<<< HEAD
+=======
+        "rewriteRelativeImportExtensions": false,
+
         // Best practices
+>>>>>>> 031521fd167b79065c9f13a3a2576ae93bab4eb5
         "strict": true,
         "skipLibCheck": true,
         "noFallthroughCasesInSwitch": true,
         "noUncheckedIndexedAccess": true,
         "noImplicitOverride": true,
 
-        // Some stricter flags (disabled by default)
         "noUnusedLocals": false,
         "noUnusedParameters": false,
         "noPropertyAccessFromIndexSignature": false,
 
-        //For entities
-        "strictPropertyInitialization": false
-    }
+        "allowJs": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["node_modules", "dist", "coverage", "test", "**/*.spec.ts"]
 }
