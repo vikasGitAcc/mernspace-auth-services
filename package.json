@@ -15,7 +15,7 @@
         "migration:generate": "typeorm-ts-node-esm migration:generate -d src/config/data_source.ts",
         "migration:run": "typeorm-ts-node-esm migration:run -d src/config/data_source.ts",
         "migration:create": "typeorm-ts-node-esm migration:create",
-        "build": "tsc"
+        "build": "tsc -p tsconfig.build.json"
     },
     "devDependencies": {
         "@babel/preset-env": "^7.29.14",
