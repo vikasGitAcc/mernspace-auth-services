@@ -10,8 +10,8 @@ import createHttpError from "http-errors";
 
 export class TenantController {
     constructor(
-        private tenantService: TenantService,
-        private logger: Logger
+        private readonly tenantService: TenantService,
+        private readonly logger: Logger
     ) {}
     async create(req: CreateTenantRequest, res: Response, next: NextFunction) {
         try {
@@ -98,7 +98,7 @@ export class TenantController {
     ) {
         const { name, address } = req.body;
         const tenantId = req.params.id;
-        if (isNaN(Number(tenantId))) {
+        if (Number.isNaN(Number(tenantId))) {
             const err = createHttpError(400, "Invalid url param");
             next(err);
             return;

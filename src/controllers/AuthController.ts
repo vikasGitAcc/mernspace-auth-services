@@ -1,6 +1,7 @@
 import type { Response, NextFunction } from "express";
-import type { AuthRequest, RefreshAuthRequest } from "../types/user.types.ts";
 import type {
+    AuthRequest,
+    RefreshAuthRequest,
     LoginUserRequest,
     RegisterUserRequest,
 } from "../types/user.types.ts";
@@ -13,15 +14,12 @@ import createHttpError from "http-errors";
 import { Roles } from "../constants/index.ts";
 
 export class AuthController {
-    private userService: UserServices;
     constructor(
-        service: UserServices,
-        private logger: Logger,
-        private tokenService: TokenService,
-        private credentialService: CredentialService
-    ) {
-        this.userService = service;
-    }
+        private readonly userService: UserServices,
+        private readonly logger: Logger,
+        private readonly tokenService: TokenService,
+        private readonly credentialService: CredentialService
+    ) {}
     async register(
         req: RegisterUserRequest,
         res: Response,

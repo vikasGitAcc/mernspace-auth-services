@@ -7,8 +7,8 @@ import type { Logger } from "winston";
 
 export class UserController {
     constructor(
-        private userServices: UserServices,
-        private logger: Logger
+        private readonly userServices: UserServices,
+        private readonly logger: Logger
     ) {}
     async create(req: RegisterUserRequest, res: Response, next: NextFunction) {
         try {
@@ -39,7 +39,7 @@ export class UserController {
         try {
             const userId = req.params.id;
 
-            if (isNaN(Number(userId))) {
+            if (Number.isNaN(Number(userId))) {
                 next(createHttpError(400, "Invalid url param."));
                 return;
             }
