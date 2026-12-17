@@ -11,9 +11,8 @@ import { TokenService } from "../services/token.service.ts";
 import { RefreshToken } from "../entity/refreshToken.entity.ts";
 import { CredentialService } from "../services/credentials.service.ts";
 import authenticate from "../middlewares/authenticate.ts";
-import type { AuthRequest } from "../types/user.types.ts";
+import type { AuthRequest, RefreshAuthRequest } from "../types/user.types.ts";
 import validateRefreshToken from "../middlewares/validateRefreshToken.ts";
-import type { RefreshAuthRequest } from "../types/user.types.ts";
 import authenticateRefreshToken from "../middlewares/authenticateRefreshToken.ts";
 
 const router = express.Router();
