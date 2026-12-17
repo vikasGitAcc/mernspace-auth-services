@@ -11,8 +11,8 @@ async function startServer() {
         });
     } catch (err) {
         logger.error("Error starting server:", err);
-        process.exit();
+        process.exitCode = 1;
     }
 }
 
-startServer();
+await startServer();

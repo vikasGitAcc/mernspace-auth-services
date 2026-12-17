@@ -9,7 +9,6 @@
         "allowJs": true,
         "types": ["bun", "jest"],
         "rootDir": "./",
-        
 
         //TypeORM
         "emitDecoratorMetadata": true,
