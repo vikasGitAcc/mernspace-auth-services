@@ -14,7 +14,6 @@ export class TokenService {
         }
 
         const privateKey = Config.PRIVATE_KEY.replaceAll(String.raw`\n`, "\n");
-        console.log(privateKey);
 
         const accessToken = jwt.sign(payload, privateKey, {
             algorithm: "RS256",
