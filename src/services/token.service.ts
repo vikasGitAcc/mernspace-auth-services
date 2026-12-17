@@ -6,14 +6,15 @@ import type { Repository } from "typeorm";
 import createHttpError from "http-errors";
 
 export class TokenService {
-    constructor(private refreshTokenRepo: Repository<RefreshToken>) {}
+    constructor(private readonly refreshTokenRepo: Repository<RefreshToken>) {}
     generateAccessToken(payload: JwtPayload) {
         if (!Config.PRIVATE_KEY) {
             const err = createHttpError(500, "Private key is not set");
             throw err;
         }
 
-        const privateKey = Config.PRIVATE_KEY;
+        const privateKey = Config.PRIVATE_KEY.replaceAll(String.raw`\n`, "\n");
+        console.log(privateKey);
 
         const accessToken = jwt.sign(payload, privateKey, {
             algorithm: "RS256",
