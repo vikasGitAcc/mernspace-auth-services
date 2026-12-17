@@ -43,7 +43,7 @@ jobs:
         needs: build-and-test
         runs-on: ubuntu-latest
         env:
-            IMAGE_NAME: codersgyan/mernstack_auth_service
+            IMAGE_NAME: vikas17890/codersgyan
             IMAGE_TAG: build-${{github.run_number}}
 
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
