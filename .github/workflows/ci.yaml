@@ -46,7 +46,7 @@ jobs:
             IMAGE_NAME: codersgyan/mernstack_auth_service
             IMAGE_TAG: build-${{github.run_number}}
 
-        if: github.ref == 'refs/heads/main' && github.events_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         steps:
             - name: checkout repository
               uses: actions/checkout@v5
