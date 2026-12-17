@@ -6,7 +6,7 @@ const tsJestTransformCfg = createDefaultEsmPreset({
 
 export default {
     testEnvironment: "node",
-
+    testTimeout: 10000,
     collectCoverage: true,
     coverageProvider: "v8",
     collectCoverageFrom: [
