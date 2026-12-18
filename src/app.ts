@@ -11,6 +11,7 @@ import tenantRouter from "./routes/tenant.ts";
 import userRouter from "./routes/user.ts";
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(express.json());
 app.use(cookieParser());
