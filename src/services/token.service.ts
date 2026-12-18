@@ -13,7 +13,7 @@ export class TokenService {
             throw err;
         }
 
-        const privateKey = Config.PRIVATE_KEY.replaceAll(String.raw`\n`, "\n");
+        const privateKey = Config.PRIVATE_KEY;
 
         const accessToken = jwt.sign(payload, privateKey, {
             algorithm: "RS256",
