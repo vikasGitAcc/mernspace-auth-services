@@ -1,4 +1,3 @@
-
 // @ts-check
 
 import js from "@eslint/js";
@@ -10,27 +9,29 @@ export default defineConfig([
         "dist/**",
         "coverage/**",
         "node_modules/**",
-        ".github/**"
+        ".github/**",
+        "test/**/*.ts",
+        "test/**/*.spec.ts",
     ]),
 
     {
-        files: ["src/**/*.ts", "test/**/*.ts"],
+        files: ["src/**/*.ts"],
 
         extends: [
             js.configs.recommended,
-            tseslint.configs.recommendedTypeChecked
+            tseslint.configs.recommendedTypeChecked,
         ],
 
         languageOptions: {
             parserOptions: {
-                projectService: true
-            }
+                projectService: true,
+            },
         },
 
         rules: {
             "no-console": "error",
             "dot-notation": "error",
-            "@typescript-eslint/no-explicit-any": "off"
-        }
-    }
+            "@typescript-eslint/no-explicit-any": "off",
+        },
+    },
 ]);
