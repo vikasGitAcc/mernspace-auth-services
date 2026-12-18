@@ -5,7 +5,7 @@ import bcrypt from "bcrypt";
 import createHttpError from "http-errors";
 
 export class UserServices {
-    constructor(private userRepository: Repository<User>) {}
+    constructor(private readonly userRepository: Repository<User>) {}
 
     async findByEmail(email: string) {
         const user = await this.userRepository.findOne({

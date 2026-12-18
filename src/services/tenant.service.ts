@@ -4,7 +4,7 @@ import type { TenantData } from "../types/tenant.types.ts";
 import createHttpError from "http-errors";
 
 export class TenantService {
-    constructor(private tenantRepository: Repository<Tenant>) {}
+    constructor(private readonly tenantRepository: Repository<Tenant>) {}
 
     async create(tenantData: TenantData): Promise<Tenant> {
         const tenant = await this.tenantRepository.save({
