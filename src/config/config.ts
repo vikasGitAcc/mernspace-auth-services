@@ -19,6 +19,8 @@ const {
     REFRESH_TOKEN_SECRET,
     JWKS_URI,
     PRIVATE_KEY,
+    ADMIN_EMAIL,
+    ADMIN_PASSWORD,
 } = process.env;
 
 const Config = {
@@ -32,6 +34,8 @@ const Config = {
     REFRESH_TOKEN_SECRET,
     JWKS_URI,
     PRIVATE_KEY,
+    ADMIN_EMAIL,
+    ADMIN_PASSWORD,
 };
 
 export { Config };
